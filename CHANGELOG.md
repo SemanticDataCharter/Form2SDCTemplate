@@ -16,7 +16,7 @@ aligned with SDC Generation 4.
 
 ## [Unreleased]
 
-## [4.6.3] - Unreleased
+## [4.6.3] - 2026-12-24
 
 The last release. Form2SDCTemplate is retired.
 
