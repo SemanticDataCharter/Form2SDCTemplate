@@ -16,6 +16,15 @@ aligned with SDC Generation 4.
 
 ## [Unreleased]
 
+## [4.6.3] - Unreleased
+
+The last release. Form2SDCTemplate is retired.
+
+### Deprecated
+- Use [sdcmodeler](https://github.com/Axius-SDC/sdcmodeler) with your AI assistant instead: the assistant reads the
+  form, and sdcmodeler builds the data model in SDCStudio with no template in between. The README and the Colab
+  notebook say so. The package is marked Inactive on PyPI. No change to the code.
+
 ## [4.6.2] - 2026-10-25
 
 ### Security
