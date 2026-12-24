@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "form2sdc"
-version = "4.6.2"
-description = "Convert forms to SDC4-compliant templates using Gemini AI"
+version = "4.6.3"
+description = "Retired, use sdcmodeler. Convert forms to SDC4-compliant templates using Gemini AI"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -18,7 +18,7 @@ maintainers = [
 ]
 keywords = ["sdc4", "data-modeling", "template-generation", "gemini", "form-conversion"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 7 - Inactive",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",

@@ -20,12 +20,14 @@ Enable rapid, AI-assisted creation of standards-compliant SDC4 templates without
 
 ```
 Form2SDCTemplate/
-├── Form2SDCTemplate.md      # LLM system prompt (2300+ lines)
+├── Form2SDCTemplate.md      # LLM system prompt
 ├── VALIDATOR_SPECIFICATION.md # Validation rules specification
 ├── form2sdc/                # Python package
 │   ├── __init__.py          # Package version + public API
+│   ├── Form2SDCTemplate.md  # Packaged copy of the system prompt
 │   ├── types.py             # Pydantic models (FormAnalysis, ColumnDefinition, etc.)
 │   ├── analyzer.py          # FormAnalyzer protocol + GeminiAnalyzer
+│   ├── catalog.py           # Look up reusable components in the public SDCStudio catalog
 │   ├── template_builder.py  # FormAnalysis → SDC4 markdown
 │   ├── validator.py         # 51 validation rules from spec
 │   ├── prompt_loader.py     # Load Form2SDCTemplate.md as system prompt
@@ -34,6 +36,8 @@ Form2SDCTemplate/
 │   └── form_to_template.ipynb  # Google Colab notebook (primary product)
 ├── tests/
 │   ├── conftest.py          # Shared fixtures
+│   ├── test_catalog.py
+│   ├── test_prompt_loader.py
 │   ├── test_validator.py    # 50+ validator tests
 │   ├── test_template_builder.py  # Builder + round-trip tests
 │   └── test_types.py        # Pydantic model tests
@@ -88,7 +92,7 @@ pytest tests/test_validator.py -v
 - **types.py**: User-friendly types (text, integer, decimal) mapped to SDC4 types (XdString, XdCount, XdQuantity) via `resolve_sdc4_type()`
 - **validator.py**: Stateless validator — create new instance per validation call. Requires `dataset.name` nested YAML format
 - **template_builder.py**: Pure Python, no LLM calls. `TemplateBuilder.build(FormAnalysis)` → markdown string
-- **analyzer.py**: `GeminiAnalyzer` uses `response_schema=FormAnalysis` for structured output (no JSON parsing needed)
+- **analyzer.py**: `GeminiAnalyzer` puts `FormAnalysis`'s JSON schema in the prompt, requests `responseMimeType: application/json`, strips any code fence from the reply, and loads it with `json.loads` + `FormAnalysis.model_validate`
 - **core.py**: `FormToTemplatePipeline.process()` chains analyze → build → validate
 
 ### Key Patterns
@@ -186,7 +190,7 @@ When working on this project:
 1. **Understand SDC4 Context**: Review [SDCRM](https://github.com/SemanticDataCharter/SDCRM) for specification details
 2. **Maintain LLM Compatibility**: Ensure all templates remain clear and unambiguous for AI parsing
 3. **Preserve Standards Compliance**: Generated templates must validate against SDC4 schemas
-4. **Test with Multiple LLMs**: Verify templates work across different AI models (Claude, GPT-4, etc.)
+4. **Test with Multiple LLMs**: Verify templates work across different model families (Gemini, Claude, and others)
 5. **Document Examples**: Provide concrete examples for common form patterns
 
 ### Code Quality Standards
